@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenTelemetry Interactive Learning Hub</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-chart-line"></i>
+                <span>OpenTelemetry Hub</span>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#intro" class="nav-link">Introduction</a></li>
+                <li><a href="#pillars" class="nav-link">Three Pillars</a></li>
+                <li><a href="#architecture" class="nav-link">Architecture</a></li>
+                <li><a href="#ecosystem" class="nav-link">Ecosystem</a></li>
+                <li><a href="#maturity" class="nav-link">Maturity</a></li>
+                <li><a href="#getting-started" class="nav-link">Get Started</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1>OpenTelemetry</h1>
+            <p class="hero-subtitle">The Unified Standard for Cloud-Native Observability</p>
+            <p class="hero-description">
+                Explore the comprehensive framework that's transforming how we understand distributed systems
+            </p>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">2nd</span>
+                    <span class="stat-label">Most Active CNCF Project</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">Primary Signals</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Vendor Neutral</span>
+                </div>
+            </div>
+            <button class="cta-button" onclick="scrollToSection('intro')">
+                Start Learning <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Introduction Section -->
+        <section id="intro" class="section">
+            <div class="container">
+                <h2 class="section-title">What is OpenTelemetry?</h2>
+                <div class="intro-grid">
+                    <div class="intro-card">
+                        <div class="card-icon">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <h3>The Problem</h3>
+                        <p>Modern distributed systems are complex, with hundreds of microservices making traditional monitoring insufficient. The industry was fragmented with competing standards.</p>
+                    </div>
+                    <div class="intro-card">
+                        <div class="card-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <h3>The Solution</h3>
+                        <p>OpenTelemetry merged OpenTracing and OpenCensus in 2019, creating a single, unified standard for telemetry data collection.</p>
+                    </div>
+                    <div class="intro-card">
+                        <div class="card-icon">
+                            <i class="fas fa-unlock"></i>
+                        </div>
+                        <h3>The Benefit</h3>
+                        <p>Vendor neutrality, consistent instrumentation across languages, and freedom to choose any backend for analysis.</p>
+                    </div>
+                </div>
+                
+                <div class="concept-box">
+                    <h3>Monitoring vs Observability</h3>
+                    <div class="comparison-table">
+                        <div class="comparison-item">
+                            <div class="comparison-header">
+                                <i class="fas fa-tv"></i>
+                                <h4>Traditional Monitoring</h4>
+                            </div>
+                            <ul>
+                                <li>Answers <strong>known</strong> questions</li>
+                                <li>Predefined metrics and alerts</li>
+                                <li>Works for predictable systems</li>
+                                <li>"What is the current CPU usage?"</li>
+                            </ul>
+                        </div>
+                        <div class="comparison-item">
+                            <div class="comparison-header">
+                                <i class="fas fa-eye"></i>
+                                <h4>Modern Observability</h4>
+                            </div>
+                            <ul>
+                                <li>Answers <strong>unknown</strong> questions</li>
+                                <li>Infer system state from outputs</li>
+                                <li>Essential for distributed systems</li>
+                                <li>"Why are EU mobile users seeing payment delays?"</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Three Pillars Section -->
+        <section id="pillars" class="section section-dark">
+            <div class="container">
+                <h2 class="section-title">The Three Pillars of Observability</h2>
+                <div class="pillars-container">
+                    <div class="pillar-selector">
+                        <button class="pillar-btn active" data-pillar="traces">
+                            <i class="fas fa-route"></i>
+                            Traces
+                        </button>
+                        <button class="pillar-btn" data-pillar="metrics">
+                            <i class="fas fa-chart-bar"></i>
+                            Metrics
+                        </button>
+                        <button class="pillar-btn" data-pillar="logs">
+                            <i class="fas fa-file-alt"></i>
+                            Logs
+                        </button>
+                    </div>
+                    
+                    <div class="pillar-content">
+                        <div id="traces-content" class="pillar-detail active">
+                            <h3>Distributed Traces</h3>
+                            <p class="pillar-description">
+                                End-to-end narratives of requests as they flow through distributed systems. 
+                                Each trace is composed of spans representing individual operations.
+                            </p>
+                            <div class="trace-visualization">
+                                <div class="trace-timeline">
+                                    <div class="span-block root-span">
+                                        <div class="span-info">
+                                            <span class="span-name">HTTP GET /api/users</span>
+                                            <span class="span-duration">245ms</span>
+                                        </div>
+                                    </div>
+                                    <div class="span-block child-span" style="margin-left: 20px;">
+                                        <div class="span-info">
+                                            <span class="span-name">SELECT FROM users</span>
+                                            <span class="span-duration">180ms</span>
+                                        </div>
+                                    </div>
+                                    <div class="span-block child-span" style="margin-left: 40px;">
+                                        <div class="span-info">
+                                            <span class="span-name">Database Query</span>
+                                            <span class="span-duration">155ms</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="pillar-features">
+                                <div class="feature">
+                                    <strong>Use Case:</strong> Deep contextual debugging, understanding request flow
+                                </div>
+                                <div class="feature">
+                                    <strong>Key Components:</strong> SpanID, TraceID, Timestamps, Attributes, Events
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="metrics-content" class="pillar-detail">
+                            <h3>Metrics</h3>
+                            <p class="pillar-description">
+                                Numerical measurements aggregated over time, forming time-series data. 
+                                Efficient for dashboards, alerting, and trend analysis.
+                            </p>
+                            <div class="metrics-types">
+                                <div class="metric-type">
+                                    <div class="metric-icon counter">📈</div>
+                                    <h4>Counter</h4>
+                                    <p>Always increasing values (requests, errors, sales)</p>
+                                </div>
+                                <div class="metric-type">
+                                    <div class="metric-icon gauge">📊</div>
+                                    <h4>Gauge</h4>
+                                    <p>Point-in-time values (CPU usage, queue size)</p>
+                                </div>
+                                <div class="metric-type">
+                                    <div class="metric-icon histogram">📶</div>
+                                    <h4>Histogram</h4>
+                                    <p>Distribution of values (latency percentiles)</p>
+                                </div>
+                            </div>
+                            <div class="pillar-features">
+                                <div class="feature">
+                                    <strong>Use Case:</strong> Proactive monitoring, alerting, capacity planning
+                                </div>
+                                <div class="feature">
+                                    <strong>Benefits:</strong> Compact storage, fast queries, real-time dashboards
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="logs-content" class="pillar-detail">
+                            <h3>Logs</h3>
+                            <p class="pillar-description">
+                                Timestamped records of discrete events. OpenTelemetry focuses on correlation 
+                                with existing logging frameworks rather than replacing them.
+                            </p>
+                            <div class="log-example">
+                                <div class="log-entry">
+                                    <span class="log-timestamp">2024-01-15 10:30:45</span>
+                                    <span class="log-level error">ERROR</span>
+                                    <span class="log-trace">TraceID: 1a2b3c4d</span>
+                                    <span class="log-message">Payment processing failed: connection timeout</span>
+                                </div>
+                                <div class="log-entry">
+                                    <span class="log-timestamp">2024-01-15 10:30:44</span>
+                                    <span class="log-level info">INFO</span>
+                                    <span class="log-trace">TraceID: 1a2b3c4d</span>
+                                    <span class="log-message">Initiating payment for user 12345</span>
+                                </div>
+                            </div>
+                            <div class="pillar-features">
+                                <div class="feature">
+                                    <strong>Use Case:</strong> Root cause analysis, detailed error context
+                                </div>
+                                <div class="feature">
+                                    <strong>Key Feature:</strong> Automatic correlation with traces via TraceID injection
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="correlation-demo">
+                    <h3>The Power of Correlation</h3>
+                    <div class="correlation-flow">
+                        <div class="flow-step">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Alert Fires</h4>
+                                <p>Metric shows error rate spike</p>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Examine Traces</h4>
+                                <p>Find failing request patterns</p>
+                            </div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div class="flow-step">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Check Logs</h4>
+                                <p>Get detailed error context</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Architecture Section -->
+        <section id="architecture" class="section">
+            <div class="container">
+                <h2 class="section-title">OpenTelemetry Architecture</h2>
+                <div class="architecture-overview">
+                    <div class="arch-component">
+                        <div class="component-icon api">
+                            <i class="fas fa-plug"></i>
+                        </div>
+                        <h3>API</h3>
+                        <p>Vendor-neutral interfaces for creating telemetry. Stable, minimal dependency that libraries can safely embed.</p>
+                    </div>
+                    <div class="arch-component">
+                        <div class="component-icon sdk">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <h3>SDK</h3>
+                        <p>Concrete implementation of the API. Handles sampling, batching, and exporting telemetry data.</p>
+                    </div>
+                    <div class="arch-component">
+                        <div class="component-icon otlp">
+                            <i class="fas fa-exchange-alt"></i>
+                        </div>
+                        <h3>OTLP</h3>
+                        <p>Native wire protocol for efficient, high-fidelity transmission of telemetry data.</p>
+                    </div>
+                    <div class="arch-component">
+                        <div class="component-icon collector">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <h3>Collector</h3>
+                        <p>Vendor-agnostic proxy for receiving, processing, and exporting telemetry data.</p>
+                    </div>
+                </div>
+
+                <div class="instrumentation-comparison">
+                    <h3>Instrumentation Strategies</h3>
+                    <div class="instrumentation-tabs">
+                        <button class="tab-btn active" data-tab="auto">Automatic</button>
+                        <button class="tab-btn" data-tab="manual">Manual</button>
+                        <button class="tab-btn" data-tab="hybrid">Hybrid (Recommended)</button>
+                    </div>
+                    
+                    <div class="tab-content">
+                        <div id="auto-content" class="tab-panel active">
+                            <div class="pros-cons">
+                                <div class="pros">
+                                    <h4><i class="fas fa-check-circle"></i> Advantages</h4>
+                                    <ul>
+                                        <li>Zero-code instrumentation</li>
+                                        <li>Quick deployment</li>
+                                        <li>Broad baseline coverage</li>
+                                        <li>Easy maintenance</li>
+                                    </ul>
+                                </div>
+                                <div class="cons">
+                                    <h4><i class="fas fa-times-circle"></i> Disadvantages</h4>
+                                    <ul>
+                                        <li>Limited customization</li>
+                                        <li>No business context</li>
+                                        <li>Language-dependent maturity</li>
+                                        <li>Higher performance overhead</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="code-example">
+                                <h5>Example: Java Auto-Instrumentation</h5>
+                                <pre><code class="language-bash">java -javaagent:opentelemetry-javaagent.jar \
+     -Dotel.service.name=my-service \
+     -jar my-application.jar</code></pre>
+                            </div>
+                        </div>
+                        
+                        <div id="manual-content" class="tab-panel">
+                            <div class="pros-cons">
+                                <div class="pros">
+                                    <h4><i class="fas fa-check-circle"></i> Advantages</h4>
+                                    <ul>
+                                        <li>Complete control</li>
+                                        <li>Rich business context</li>
+                                        <li>Custom metrics</li>
+                                        <li>Optimized performance</li>
+                                    </ul>
+                                </div>
+                                <div class="cons">
+                                    <h4><i class="fas fa-times-circle"></i> Disadvantages</h4>
+                                    <ul>
+                                        <li>Development overhead</li>
+                                        <li>Maintenance burden</li>
+                                        <li>Requires expertise</li>
+                                        <li>Slower initial deployment</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="code-example">
+                                <h5>Example: Manual Span Creation</h5>
+                                <pre><code class="language-javascript">const tracer = opentelemetry.trace.getTracer('payment-service');
+
+async function processPayment(userId, amount) {
+    const span = tracer.startSpan('process_payment');
+    span.setAttributes({
+        'user.id': userId,
+        'payment.amount': amount,
+        'payment.currency': 'USD'
+    });
+    
+    try {
+        // Payment processing logic
+        const result = await paymentGateway.charge(amount);
+        span.setStatus({ code: SpanStatusCode.OK });
+        return result;
+    } catch (error) {
+        span.setStatus({ 
+            code: SpanStatusCode.ERROR,
+            message: error.message 
+        });
+        throw error;
+    } finally {
+        span.end();
+    }
+}</code></pre>
+                            </div>
+                        </div>
+                        
+                        <div id="hybrid-content" class="tab-panel">
+                            <div class="hybrid-strategy">
+                                <h4>Best Practice: Combine Both Approaches</h4>
+                                <div class="strategy-steps">
+                                    <div class="strategy-step">
+                                        <div class="step-number">1</div>
+                                        <div class="step-content">
+                                            <h5>Start with Auto-Instrumentation</h5>
+                                            <p>Get immediate coverage of HTTP calls, database queries, and framework operations</p>
+                                        </div>
+                                    </div>
+                                    <div class="strategy-step">
+                                        <div class="step-number">2</div>
+                                        <div class="step-content">
+                                            <h5>Add Strategic Manual Instrumentation</h5>
+                                            <p>Instrument critical business transactions and add valuable domain context</p>
+                                        </div>
+                                    </div>
+                                    <div class="strategy-step">
+                                        <div class="step-number">3</div>
+                                        <div class="step-content">
+                                            <h5>Continuous Refinement</h5>
+                                            <p>Iteratively improve based on observability insights and business needs</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="collector-deep-dive">
+                    <h3>OpenTelemetry Collector: The Central Nervous System</h3>
+                    <div class="collector-pipeline">
+                        <div class="pipeline-stage">
+                            <div class="stage-icon receivers">
+                                <i class="fas fa-inbox"></i>
+                            </div>
+                            <h4>Receivers</h4>
+                            <p>Entry points for data (OTLP, Prometheus, etc.)</p>
+                        </div>
+                        <div class="pipeline-arrow">→</div>
+                        <div class="pipeline-stage">
+                            <div class="stage-icon processors">
+                                <i class="fas fa-filter"></i>
+                            </div>
+                            <h4>Processors</h4>
+                            <p>Transform data (batch, sample, enrich)</p>
+                        </div>
+                        <div class="pipeline-arrow">→</div>
+                        <div class="pipeline-stage">
+                            <div class="stage-icon exporters">
+                                <i class="fas fa-paper-plane"></i>
+                            </div>
+                            <h4>Exporters</h4>
+                            <p>Send to backends (Jaeger, Prometheus, etc.)</p>
+                        </div>
+                    </div>
+                    
+                    <div class="deployment-patterns">
+                        <h4>Deployment Patterns</h4>
+                        <div class="pattern-grid">
+                            <div class="pattern-card">
+                                <h5><i class="fas fa-laptop"></i> Agent</h5>
+                                <p>Deployed alongside applications for local collection and basic processing</p>
+                            </div>
+                            <div class="pattern-card">
+                                <h5><i class="fas fa-cloud"></i> Gateway</h5>
+                                <p>Centralized service for advanced processing and multi-backend routing</p>
+                            </div>
+                            <div class="pattern-card recommended">
+                                <h5><i class="fas fa-star"></i> Hybrid (Recommended)</h5>
+                                <p>Combines local agents with central gateway for optimal scalability</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ecosystem Section -->
+        <section id="ecosystem" class="section section-dark">
+            <div class="container">
+                <h2 class="section-title">The OpenTelemetry Ecosystem</h2>
+                
+                <div class="ecosystem-clarification">
+                    <div class="important-note">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <h3>Important: OpenTelemetry ≠ Complete Solution</h3>
+                            <p>OpenTelemetry is the <strong>plumbing</strong> for telemetry data - it generates, collects, and transports data. You still need a backend for storage, querying, and visualization.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="vendor-landscape">
+                    <h3>Commercial Backend Support</h3>
+                    <div class="vendor-grid">
+                        <div class="vendor-card">
+                            <h4>Major Observability Platforms</h4>
+                            <div class="vendor-list">
+                                <span class="vendor-tag">Datadog</span>
+                                <span class="vendor-tag">New Relic</span>
+                                <span class="vendor-tag">Splunk</span>
+                                <span class="vendor-tag">Dynatrace</span>
+                                <span class="vendor-tag">Honeycomb</span>
+                                <span class="vendor-tag">Elastic</span>
+                            </div>
+                            <p>All provide native OTLP ingestion endpoints</p>
+                        </div>
+                        <div class="vendor-card">
+                            <h4>Cloud Providers</h4>
+                            <div class="vendor-list">
+                                <span class="vendor-tag">AWS X-Ray</span>
+                                <span class="vendor-tag">Google Cloud Trace</span>
+                                <span class="vendor-tag">Azure Monitor</span>
+                            </div>
+                            <p>Integrated OpenTelemetry support in native services</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="open-source-stack">
+                    <h3>Open-Source Alternative Stack</h3>
+                    <div class="oss-stack">
+                        <div class="stack-layer">
+                            <div class="layer-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="layer-content">
+                                <h4>Visualization</h4>
+                                <div class="layer-tools">
+                                    <span class="tool-tag">Grafana</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stack-layer">
+                            <div class="layer-icon">
+                                <i class="fas fa-route"></i>
+                            </div>
+                            <div class="layer-content">
+                                <h4>Traces</h4>
+                                <div class="layer-tools">
+                                    <span class="tool-tag">Jaeger</span>
+                                    <span class="tool-tag">Zipkin</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stack-layer">
+                            <div class="layer-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="layer-content">
+                                <h4>Metrics</h4>
+                                <div class="layer-tools">
+                                    <span class="tool-tag">Prometheus</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stack-layer">
+                            <div class="layer-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="layer-content">
+                                <h4>Logs</h4>
+                                <div class="layer-tools">
+                                    <span class="tool-tag">Elasticsearch</span>
+                                    <span class="tool-tag">OpenSearch</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="strategy-comparison">
+                    <h3>Strategic Decision: OpenTelemetry vs. Proprietary Agents</h3>
+                    <div class="strategy-grid">
+                        <div class="strategy-option">
+                            <h4><i class="fas fa-unlock"></i> Pure OpenTelemetry</h4>
+                            <div class="strategy-pros">
+                                <h5>Advantages</h5>
+                                <ul>
+                                    <li>Complete vendor independence</li>
+                                    <li>Unified standard across all services</li>
+                                    <li>Maximum control and customization</li>
+                                    <li>Future-proof investment</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="strategy-option">
+                            <h4><i class="fas fa-tools"></i> Proprietary Agents</h4>
+                            <div class="strategy-pros">
+                                <h5>Advantages</h5>
+                                <ul>
+                                    <li>Out-of-the-box experience</li>
+                                    <li>Tightly integrated features</li>
+                                    <li>Mature enterprise support</li>
+                                    <li>Advanced APM capabilities</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="strategy-option recommended">
+                            <h4><i class="fas fa-balance-scale"></i> Hybrid Approach</h4>
+                            <div class="strategy-pros">
+                                <h5>Best of Both Worlds</h5>
+                                <ul>
+                                    <li>OpenTelemetry for portability</li>
+                                    <li>Vendor features where valuable</li>
+                                    <li>Gradual migration path</li>
+                                    <li>Reduced lock-in risk</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Maturity Section -->
+        <section id="maturity" class="section">
+            <div class="container">
+                <h2 class="section-title">Project Maturity & Roadmap</h2>
+                
+                <div class="maturity-overview">
+                    <div class="maturity-legend">
+                        <div class="legend-item">
+                            <div class="status-indicator stable"></div>
+                            <span>Stable - Production Ready</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="status-indicator beta"></div>
+                            <span>Beta - Feature Complete</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="status-indicator development"></div>
+                            <span>Development - In Progress</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="specification-status">
+                    <h3>Core Specification Status</h3>
+                    <div class="spec-grid">
+                        <div class="spec-card stable">
+                            <h4><i class="fas fa-route"></i> Tracing</h4>
+                            <div class="spec-status">
+                                <span class="status-badge stable">Stable</span>
+                            </div>
+                            <p>Fully mature and production-ready. The most battle-tested component.</p>
+                        </div>
+                        <div class="spec-card stable">
+                            <h4><i class="fas fa-chart-bar"></i> Metrics</h4>
+                            <div class="spec-status">
+                                <span class="status-badge stable">API Stable</span>
+                                <span class="status-badge beta">SDK Mixed</span>
+                            </div>
+                            <p>Core functionality stable, advanced features still evolving.</p>
+                        </div>
+                        <div class="spec-card development">
+                            <h4><i class="fas fa-file-alt"></i> Logs</h4>
+                            <div class="spec-status">
+                                <span class="status-badge stable">Bridge Stable</span>
+                                <span class="status-badge development">Native Evolving</span>
+                            </div>
+                            <p>Integration with existing frameworks stable, native logging pathway developing.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="language-matrix">
+                    <h3>Language SDK Status Matrix</h3>
+                    <div class="matrix-container">
+                        <table class="status-matrix">
+                            <thead>
+                                <tr>
+                                    <th>Language</th>
+                                    <th>Traces</th>
+                                    <th>Metrics</th>
+                                    <th>Logs</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Java</td>
+                                    <td><span class="status-badge stable">Stable</span></td>
+                                    <td><span class="status-badge stable">Stable</span></td>
+                                    <td><span class="status-badge stable">Stable</span></td>
+                                </tr>
+                                <tr>
+                                    <td>C#/.NET</td>
+                                    <td><span class="status-badge stable">Stable</span></td>
+                                    <td><span class="status-badge stable">Stable</span></td>
+                                    <td><span class="status-badge stable">Stable</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Go</td>
+                                    <td><span class="status-badge stable">Stable</span></td>
+                                    <td><span class="status-badge stable">Stable</span></td>
+                                    <td><span class="status-badge beta">Beta</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Python</td>
+                                    <td><span class="status-badge stable">Stable</span></td>
+                                    <td><span class="status-badge stable">Stable</span></td>
+                                    <td><span class="status-badge development">Development</span></td>
+                                </tr>
+                                <tr>
+                                    <td>JavaScript</td>
+                                    <td><span class="status-badge stable">Stable</span></td>
+                                    <td><span class="status-badge stable">Stable</span></td>
+                                    <td><span class="status-badge development">Development</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Rust</td>
+                                    <td><span class="status-badge beta">Beta</span></td>
+                                    <td><span class="status-badge beta">Beta</span></td>
+                                    <td><span class="status-badge beta">Beta</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="roadmap-section">
+                    <h3>Future Roadmap</h3>
+                    <div class="roadmap-timeline">
+                        <div class="roadmap-item current">
+                            <div class="roadmap-marker"></div>
+                            <div class="roadmap-content">
+                                <h4>Current Focus (P0-P1)</h4>
+                                <ul>
+                                    <li>Logs General Availability</li>
+                                    <li>Stabilizing Semantic Conventions</li>
+                                    <li>SDK Performance & Robustness</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="roadmap-item future">
+                            <div class="roadmap-marker"></div>
+                            <div class="roadmap-content">
+                                <h4>New Signals (P2)</h4>
+                                <ul>
+                                    <li><strong>Continuous Profiling:</strong> CPU/memory profiles linked to traces</li>
+                                    <li><strong>Real User Monitoring (RUM):</strong> Client-side instrumentation</li>
+                                    <li><strong>eBPF Integration:</strong> Kernel-level observability</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="roadmap-item vision">
+                            <div class="roadmap-marker"></div>
+                            <div class="roadmap-content">
+                                <h4>Long-term Vision</h4>
+                                <p>Complete end-to-end observability from user devices through backend services down to kernel-level performance - all unified under a single, open standard.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Getting Started Section -->
+        <section id="getting-started" class="section section-dark">
+            <div class="container">
+                <h2 class="section-title">Getting Started with OpenTelemetry</h2>
+                
+                <div class="implementation-guide">
+                    <h3>5-Step Implementation Guide</h3>
+                    <div class="steps-container">
+                        <div class="step-card">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h4>Start with Auto-Instrumentation</h4>
+                                <p>Choose your language SDK and enable zero-code instrumentation for immediate visibility.</p>
+                                <div class="code-snippet">
+                                    <code>pip install opentelemetry-distro[otlp]<br>opentelemetry-bootstrap -a install</code>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="step-card">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h4>Configure Local Collector</h4>
+                                <p>Set up a collector with console exporter to inspect your telemetry data.</p>
+                                <div class="code-snippet">
+                                    <code>docker run -p 4317:4317 otel/opentelemetry-collector:latest</code>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="step-card">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h4>Add Manual Instrumentation</h4>
+                                <p>Instrument critical business transactions with custom spans and attributes.</p>
+                                <div class="code-snippet">
+                                    <code>span.set_attribute("user.id", user_id)<br>span.set_attribute("order.value", order_total)</code>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="step-card">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h4>Choose a Backend</h4>
+                                <p>Select a visualization platform - start with Jaeger for traces or your preferred vendor.</p>
+                                <div class="code-snippet">
+                                    <code>docker run -p 16686:16686 jaegertracing/all-in-one:latest</code>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="step-card">
+                            <div class="step-number">5</div>
+                            <div class="step-content">
+                                <h4>Scale with Production Setup</h4>
+                                <p>Deploy gateway collectors with sampling for cost-effective production observability.</p>
+                                <div class="code-snippet">
+                                    <code>probabilistic_sampler:<br>  sampling_percentage: 1.0</code>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="best-practices">
+                    <h3>Best Practices for Success</h3>
+                    <div class="practices-grid">
+                        <div class="practice-card">
+                            <div class="practice-icon">
+                                <i class="fas fa-tags"></i>
+                            </div>
+                            <h4>Establish Semantic Conventions</h4>
+                            <p>Define consistent attribute names for business concepts across all services (e.g., customer.id, tenant.name).</p>
+                        </div>
+                        
+                        <div class="practice-card">
+                            <div class="practice-icon">
+                                <i class="fas fa-filter"></i>
+                            </div>
+                            <h4>Implement Smart Sampling</h4>
+                            <p>Use tail-based sampling to retain 100% of errors while sampling successful traces for cost efficiency.</p>
+                        </div>
+                        
+                        <div class="practice-card">
+                            <div class="practice-icon">
+                                <i class="fas fa-code-branch"></i>
+                            </div>
+                            <h4>Configuration as Code</h4>
+                            <p>Manage collector configurations in version control with CI/CD deployment for reliability.</p>
+                        </div>
+                        
+                        <div class="practice-card">
+                            <div class="practice-icon">
+                                <i class="fas fa-seedling"></i>
+                            </div>
+                            <h4>Start Small, Scale Gradually</h4>
+                            <p>Begin with one non-critical service, prove value, then incrementally roll out organization-wide.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="conclusion">
+                    <div class="conclusion-card">
+                        <h3><i class="fas fa-star"></i> The Inevitable Standard</h3>
+                        <p>OpenTelemetry has evolved from an emerging trend to the foundational standard for modern observability. Its vendor neutrality, comprehensive coverage, and strong community backing make it the inevitable choice for organizations building distributed systems.</p>
+                        <div class="key-takeaways">
+                            <h4>Key Takeaways:</h4>
+                            <ul>
+                                <li><strong>Vendor Independence:</strong> Instrument once, use anywhere</li>
+                                <li><strong>Unified Standard:</strong> Consistent approach across languages and services</li>
+                                <li><strong>Future-Proof:</strong> Backed by CNCF and industry leaders</li>
+                                <li><strong>Comprehensive:</strong> Growing from three pillars to full-stack observability</li>
+                            </ul>
+                        </div>
+                        <p class="conclusion-statement">For any organization operating modern software, adopting OpenTelemetry is no longer a question of <em>if</em>, but <em>when</em> and <em>how</em>.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h4>OpenTelemetry Resources</h4>
+                    <ul>
+                        <li><a href="https://opentelemetry.io" target="_blank">Official Documentation</a></li>
+                        <li><a href="https://github.com/open-telemetry" target="_blank">GitHub Repository</a></li>
+                        <li><a href="https://www.cncf.io" target="_blank">CNCF</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="https://cloud-native.slack.com" target="_blank">CNCF Slack</a></li>
+                        <li><a href="https://opentelemetry.io/community/" target="_blank">Community Events</a></li>
+                        <li><a href="https://opentelemetry.io/blog/" target="_blank">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Learn More</h4>
+                    <ul>
+                        <li><a href="https://www.cncf.io/certification/otca/" target="_blank">OTCA Certification</a></li>
+                        <li><a href="https://opentelemetry.io/docs/getting-started/" target="_blank">Getting Started Guide</a></li>
+                        <li><a href="https://opentelemetry.io/ecosystem/" target="_blank">Ecosystem</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 OpenTelemetry Interactive Learning Hub. Built for educational purposes based on comprehensive OpenTelemetry analysis.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
